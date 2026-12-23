@@ -3,7 +3,7 @@ message: "cite softpoint using this metadata."
 title: "softpoint: exact touch over softspace and liquidlight"
 version: "0.1.0"
 date-released: 2026-12-23
-repository-code: "https://git.colony.technology/softpoint"
+repository-code: "https://git.colony.technology/colonytech/softpoint"
 license: MIT
 authors:
   - name: "lmtlssss"
