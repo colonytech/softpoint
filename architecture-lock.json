@@ -1,0 +1,29 @@
+{
+  "schema": "colony.architecture_lock.v1",
+  "repo": "colonytech/softpoint",
+  "enforce_cavity_confinement": true,
+  "enforce_affirmative_language": true,
+  "lean_spec": {
+    "require_lean_first": true,
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "root": "proofs/lean",
+    "required_files": ["softpoint.lean"],
+    "required_theorems": [
+      "path_is_its_ends",
+      "events_between_do_not_count",
+      "way_back",
+      "gear_turns_by_the_path",
+      "pad_gives_the_whole",
+      "pad_is_fair",
+      "give_and_take",
+      "touches_what_is_seen",
+      "two_fingers_are_kept",
+      "no_touch_is_missed",
+      "pass_twice"
+    ],
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "min_zero_import_wasm": 1,
+  "mandatory_native_symbols": [],
+  "forbidden_patterns": []
+}

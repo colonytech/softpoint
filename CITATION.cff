@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "cite softpoint using this metadata."
+title: "softpoint: exact touch over softspace and liquidlight"
+version: "0.1.0"
+date-released: 2026-12-23
+repository-code: "https://git.colony.technology/softpoint"
+license: MIT
+authors:
+  - name: "lmtlssss"
+    affiliation: "colony.technology"
+    email: "lmtlssss@colony.technology"
+keywords:
+  - softpoint
+  - liquidlight
+  - softspace
+  - touch
+  - hertz contact
+  - reversible input
+  - lean 4.35.0

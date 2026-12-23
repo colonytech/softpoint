@@ -1,0 +1,37 @@
+# softpoint: iso c11, integers only, 512 bytes.
+#   make          the module, and the tests at -O3 and -O0
+#   make test     every check: the core at two levels, the proofs, the module and the driver
+#   make bench    what a date of touch costs on this machine
+CC       ?= cc
+LEAN     ?= lean
+NODE     ?= node
+WASM_CC  ?= $(firstword $(wildcard /opt/homebrew/opt/llvm/bin/clang) clang)
+FLAGS    := -std=c11 -Wall -Wextra -Werror -ffp-contract=off
+WFLAGS   := --target=wasm32 -O3 -mbulk-memory -fno-builtin -nostdlib -std=c11 -Wall -Wextra -Werror -Wl,--no-entry -Wl,--export-dynamic -Wl,--strip-all
+CORE     := native/softpoint.c native/softpoint.h
+
+.PHONY: all test lean bench clean
+all: wasm/softpoint.wasm build/test_o3 build/test_o0
+build/test_o3: tests/test_softpoint.c $(CORE)
+	@mkdir -p build
+	$(CC) -O3 $(FLAGS) tests/test_softpoint.c native/softpoint.c -o $@
+build/test_o0: tests/test_softpoint.c $(CORE)
+	@mkdir -p build
+	$(CC) -O0 $(FLAGS) tests/test_softpoint.c native/softpoint.c -o $@
+build/bench: tools/bench.c $(CORE)
+	@mkdir -p build
+	$(CC) -O3 $(FLAGS) tools/bench.c native/softpoint.c -o $@
+wasm/softpoint.wasm: $(CORE)
+	@mkdir -p wasm
+	$(WASM_CC) $(WFLAGS) native/softpoint.c -o $@
+lean:
+	$(LEAN) -DwarningAsError=true proofs/lean/softpoint.lean > build/lean.txt || { cat build/lean.txt; exit 1; }
+	@! grep -q sorryAx build/lean.txt && echo "$$(grep -c 'depends on axioms\|does not depend' build/lean.txt) theorems, 0 sorry"
+test: all lean
+	./build/test_o3 | tee build/o3.txt
+	@./build/test_o0 > build/o0.txt && cmp build/o3.txt build/o0.txt && echo "-O0 and -O3 leave one transcript"
+	$(NODE) tests/verify.mjs $$(./build/test_o3 digest)
+bench: build/bench
+	./build/bench
+clean:
+	rm -rf build
