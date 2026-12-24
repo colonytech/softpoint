@@ -57,7 +57,11 @@ liquidlight's mark is the observer's frustum seen along its axis: ink lines arou
 
 ## social preview
 
-`social-preview.svg` is 1280 × 640 and carries no text. it draws the law's second use of the identity, across the pad.
+in the repository preview, the [softpoint mark](../assets/mark.svg) spans 330 px. dotted axes place it at the centre of the white drawing sheet. the white half circle at its base shows the pressure under the finger.
+
+## pressure diagram
+
+the original `social-preview.svg` is 1280 × 640 and carries no text. it draws the law's second use of the identity, across the pad.
 
 - the glass is a lattice of square grains at pitch 32. a pad of radius 200 stands on it
 - the pressure over the pad is the half ball `sqrt(a^2 - x^2 - y^2)`. its volume, `(2/3) π a^3`, is the whole push
