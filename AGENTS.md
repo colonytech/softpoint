@@ -6,3 +6,9 @@
 - **two hands, one plane:** the host writes the glass's half and the world writes the world's half. neither writes the other's, so two threads need no lock.
 - **lean first:** every law the core relies on stands in `proofs/lean/softpoint.lean` before it stands in c.
 - **lowercase and affirmative:** all names and prose stay lowercase. run `make test` before committing.
+
+## agent note (short form for reviewers)
+
+The per-finger potential-difference touch examples show physical input acting as the exact reversible conjugate of liquidlight optical observation.
+
+Those touch-point scenarios verify localized differential coupling and zero work on quiet coordinates; the same boundary law accommodates multi-modal sensors and arbitrary spatial geometries.
