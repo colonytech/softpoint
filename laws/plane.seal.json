@@ -1,0 +1,6 @@
+{"glean": "0.8.0", "world": "sp_world", "closed": true, "bytes": "sizeof(int32_t) * (16) * (4) + sizeof(int32_t) * (16) * (4) + sizeof(int64_t) * (8)",
+ "registers": [{"name": "glass", "type": "int32_t", "from": -2147483648, "numbers": 4294967296, "laid": ["16", "4"]}, {"name": "scene", "type": "int32_t", "from": -2147483648, "numbers": 4294967296, "laid": ["16", "4"]}, {"name": "pair", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": ["8"]}],
+ "lent": [],
+ "fns": [],
+ "laws": [{"name": "law_pass", "given": "sp_world *w, int64_t a, int64_t b", "rungs": 0, "borrows": 0, "strung": 0, "asks": []}, {"name": "law_glass_delta", "given": "sp_world *w, int64_t f, int64_t dw, int64_t dx, int64_t dy, int64_t dh", "rungs": 0, "borrows": 0, "strung": 0, "asks": []}, {"name": "law_scene_delta", "given": "sp_world *w, int64_t f, int64_t dw, int64_t dx, int64_t dy, int64_t dh", "rungs": 0, "borrows": 0, "strung": 0, "asks": []}, {"name": "law_pair_witness", "given": "sp_world *w, int64_t a, int64_t b", "rungs": 0, "borrows": 0, "strung": 0, "asks": []}],
+ "foreign": []}
