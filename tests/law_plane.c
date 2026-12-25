@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 
+/* the core held to the law. plane.inc is what glean prints for laws/plane.glean (make laws): each law out and its way
+   back. the same numbers go through the law and through the core's own functions, and the two agree on every one. */
 #include "plane.inc"
 #include "../native/softpoint.c"
 
